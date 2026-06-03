@@ -1,16 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="uz">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IELTS Speaking Space - Light Minimalist</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
-        rel="stylesheet">
-
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IELTS Speaking Space - Light Minimalist</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
         :root {
             --bg-main: #f8fafc;
             --bg-card: #ffffff;
@@ -362,11 +359,42 @@
         .list-audio-item,
         .timeline-text-side,
         .clean-section-box {
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        @keyframes softFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .timeline-row,
+        .clean-section-box {
+            animation: softFadeUp 0.65s ease both;
+        }
+
+        .timeline-row:nth-child(2) { animation-delay: 0.04s; }
+        .timeline-row:nth-child(3) { animation-delay: 0.08s; }
+        .timeline-row:nth-child(4) { animation-delay: 0.12s; }
+        .timeline-row:nth-child(5) { animation-delay: 0.16s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.001ms !important;
+            }
         }
 
         @media (hover: hover) {
-
             .timeline-text-side:hover,
             .tech-audio-box:hover,
             .list-audio-item:hover,
@@ -467,15 +495,15 @@
                 transition: transform 0.2s ease, opacity 0.2s ease;
             }
 
-            .nav-toggle:checked+.nav-toggle-label span:nth-child(1) {
+            .nav-toggle:checked + .nav-toggle-label span:nth-child(1) {
                 transform: translateY(7px) rotate(45deg);
             }
 
-            .nav-toggle:checked+.nav-toggle-label span:nth-child(2) {
+            .nav-toggle:checked + .nav-toggle-label span:nth-child(2) {
                 opacity: 0;
             }
 
-            .nav-toggle:checked+.nav-toggle-label span:nth-child(3) {
+            .nav-toggle:checked + .nav-toggle-label span:nth-child(3) {
                 transform: translateY(-7px) rotate(-45deg);
             }
 
@@ -491,7 +519,7 @@
                 transition: max-height 0.25s ease, opacity 0.2s ease, transform 0.2s ease;
             }
 
-            .nav-toggle:checked~.nav-menu {
+            .nav-toggle:checked ~ .nav-menu {
                 max-height: 240px;
                 opacity: 1;
                 transform: translateY(0);
@@ -668,712 +696,854 @@
                 font-size: 1.35rem;
             }
         }
-    </style>
+
+    
+
+        /* --- HOMEWORK COLLAPSE: uzun matnlarni ixcham ko'rsatish --- */
+        .timeline-text-side {
+            overflow: hidden;
+        }
+
+        .homework-toggle {
+            width: 100%;
+            border: 1px solid transparent;
+            background: linear-gradient(135deg, var(--accent-light), #ffffff);
+            color: var(--text-main);
+            border-radius: 16px;
+            padding: 18px 20px;
+            margin: 0 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+            font-weight: 800;
+            text-align: left;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+        }
+
+        .homework-toggle::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(79, 70, 229, 0.16), transparent 36%);
+            opacity: 0;
+            transition: opacity 0.28s ease;
+            pointer-events: none;
+        }
+
+        .homework-toggle > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .homework-toggle:hover {
+            transform: translateY(-2px);
+            border-color: rgba(79, 70, 229, 0.18);
+            box-shadow: 0 14px 32px rgba(79, 70, 229, 0.12);
+        }
+
+        .homework-toggle:hover::before,
+        .homework-toggle[aria-expanded="true"]::before {
+            opacity: 1;
+        }
+
+        .homework-toggle[aria-expanded="true"] {
+            border-color: rgba(79, 70, 229, 0.22);
+            box-shadow: 0 12px 28px rgba(79, 70, 229, 0.10);
+        }
+
+        .homework-toggle:focus-visible {
+            outline: 3px solid rgba(79, 70, 229, 0.28);
+            outline-offset: 3px;
+        }
+
+        .homework-toggle-title {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .homework-toggle-title small {
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .homework-toggle-icon {
+            flex: 0 0 auto;
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            line-height: 1;
+            box-shadow: 0 8px 18px rgba(79, 70, 229, 0.25);
+            transition: transform 0.32s cubic-bezier(.2,.8,.2,1), box-shadow 0.28s ease;
+        }
+
+        .homework-toggle[aria-expanded="true"] .homework-toggle-icon {
+            transform: rotate(45deg);
+        }
+
+        .homework-collapse-content {
+            height: 0;
+            overflow: hidden;
+            opacity: 0;
+            padding-top: 0;
+            transform: translateY(-8px);
+            transition: height 0.42s cubic-bezier(.2,.8,.2,1), opacity 0.28s ease, transform 0.32s ease, padding-top 0.28s ease;
+            will-change: height, opacity, transform;
+        }
+
+        .homework-collapse-content.is-open {
+            opacity: 1;
+            padding-top: 10px;
+            transform: translateY(0);
+        }
+
+        .homework-collapse-content li {
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateX(-8px);
+            transition: opacity 0.26s ease, transform 0.26s ease;
+        }
+
+        .homework-collapse-content.is-open li {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-text-side.is-collapsed {
+            padding-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .homework-toggle {
+                padding: 16px;
+                border-radius: 14px;
+            }
+
+            .homework-toggle-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 1.2rem;
+            }
+        }
+</style>
 </head>
-
 <body>
-    <div class="nav-panel">
-        <div class="container-custom">
-            <div class="nav-container">
-                <a class="logo" href="#">IELTS<span>.OZODBEK</span></a>
-                <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Menu">
-                <label class="nav-toggle-label" for="nav-toggle" aria-hidden="true">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </label>
-                <div class="nav-menu">
-                    <a href="#homework-section">Homeworks</a>
-                    <a href="#parts-section">Parts 1-3</a>
-                    <a target="_blank" href="https://t.me/O_speaking">Partner Practice</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="container-custom">
-
-        <section id="homework-section" class="pt-4">
-            <h2 class="main-title">1-Qism: Uyga Vazifalar (13 ta)</h2>
-
-            <div class="timeline-stream">
-
-                <div class="timeline-row">
-                    <div class="timeline-badge-side">
-                        <div class="circle-badge">TASK 01</div>
-                    </div>
-
-                    <div class="timeline-text-side">
-                        <h3 class="homework-headline">Homework #1</h3>
-
-                        <li>I have been unproductive for a while since i am doing chores in my village.</li>
-                        <li>Once i started using Instagram and i have been really unproductive for a while.</li>
-                        <li>I usually make a list of all my tasks and prioritize them based on urgency and importance.
+<div class="nav-panel">
+<div class="container-custom">
+<div class="nav-container">
+<a class="logo" href="#">IELTS<span>.OZODBEK</span></a>
+<input aria-label="Menu" class="nav-toggle" id="nav-toggle" type="checkbox"/>
+<label aria-hidden="true" class="nav-toggle-label" for="nav-toggle">
+<span></span>
+<span></span>
+<span></span>
+</label>
+<div class="nav-menu">
+<a href="#homework-section">Homeworks</a>
+<a href="#parts-section">Parts 1-3</a>
+<a href="https://t.me/O_speaking" target="_blank">Partner Practice</a>
+</div>
+</div>
+</div>
+</div>
+<div class="container-custom">
+<section class="pt-4" id="homework-section">
+<h2 class="main-title">1-Qism: Uyga Vazifalar (13 ta)</h2>
+<div class="timeline-stream">
+<div class="timeline-row">
+<div class="timeline-badge-side">
+<div class="circle-badge">TASK 01</div>
+</div>
+<div class="timeline-text-side is-collapsed">
+<button aria-controls="homework-content-1" aria-expanded="false" class="homework-toggle" type="button"><span class="homework-toggle-title"><span>Homework #1</span><small>Matnni ko‘rish / yopish</small></span><span aria-hidden="true" class="homework-toggle-icon">+</span></button><div class="homework-collapse-content" hidden="" id="homework-content-1">
+<li>I have been unproductive for a while since i am doing chores in my village.</li>
+<li>Once i started using Instagram and i have been really unproductive for a while.</li>
+<li>I usually make a list of all my tasks and prioritize them based on urgency and importance.
                         </li>
-                        <li>On of the effective way is to make a list of all tasks and prioritize them based on urgency
+<li>On of the effective way is to make a list of all tasks and prioritize them based on urgency
                             and importance.</li>
-                        <li>I always not to try to do everything at once.</li>
-                        <li>Since i have a little time until exam, i tried to do everything at once.</li>
-                        <li>I always set deadlines for each task of mine.</li>
-                        <li>If you want to reach your goal faster just set deadlines.</li>
-                        <li>I always think about my own problems in life and that’s what keeps me committed.</li>
-                        <li>When you think about your own goals and that makes you committed.</li>
-                        <li>Without thinking a moment, i decided to give it a try.</li>
-                        <li>I always make decisions as soon as possible, whenever i have a idea, i usually give it a
+<li>I always not to try to do everything at once.</li>
+<li>Since i have a little time until exam, i tried to do everything at once.</li>
+<li>I always set deadlines for each task of mine.</li>
+<li>If you want to reach your goal faster just set deadlines.</li>
+<li>I always think about my own problems in life and that’s what keeps me committed.</li>
+<li>When you think about your own goals and that makes you committed.</li>
+<li>Without thinking a moment, i decided to give it a try.</li>
+<li>I always make decisions as soon as possible, whenever i have a idea, i usually give it a
                             try.</li>
-                        <li>Since then i have been learning a language.</li>
-                        <li>My parents advised me not to try to do everything at once, since then i always make a list
+<li>Since then i have been learning a language.</li>
+<li>My parents advised me not to try to do everything at once, since then i always make a list
                             of all my tasks based on them importance and urgency.</li>
-                        <li>It really made a big difference in my speaking level.</li>
-                        <li>Since i bought new language course, it made a big difference in my language skill.</li>
-                        <li>My brother usually don’t overcomplicate and solves problem in a easy method.</li>
-                        <li>I think i usually don’t overcomplicate anything because in my opinion life is not that hard.
+<li>It really made a big difference in my speaking level.</li>
+<li>Since i bought new language course, it made a big difference in my language skill.</li>
+<li>My brother usually don’t overcomplicate and solves problem in a easy method.</li>
+<li>I think i usually don’t overcomplicate anything because in my opinion life is not that hard.
                         </li>
-                        <li>I practice meditation to improve my concentration.</li>
-                        <li>I highly recommend to practice meditation to live in a healthy lifestyle.</li>
-                        <li>It is very simple, yet extremely beneficial for your concentration.</li>
-                        <li>It is very hard, yet extremely useful for your memory.</li>
-                        <li>What i usually do is to speak 2 hours a day and take mock sessions online from teachers.
+<li>I practice meditation to improve my concentration.</li>
+<li>I highly recommend to practice meditation to live in a healthy lifestyle.</li>
+<li>It is very simple, yet extremely beneficial for your concentration.</li>
+<li>It is very hard, yet extremely useful for your memory.</li>
+<li>What i usually do is to speak 2 hours a day and take mock sessions online from teachers.
                         </li>
-                        <li>What i usually do is to communicate with people around me and get useful ideas from them.
+<li>What i usually do is to communicate with people around me and get useful ideas from them.
                         </li>
-                        <li>I usually put my phone out of sight in order to concentrate to my study.</li>
-                        <li>Since i put my car out of sight, i am concerning about its safety.</li>
-                        <li>I went to mountainous are with my family and it really helped me clear my mind and breath
+<li>I usually put my phone out of sight in order to concentrate to my study.</li>
+<li>Since i put my car out of sight, i am concerning about its safety.</li>
+<li>I went to mountainous are with my family and it really helped me clear my mind and breath
                             from fresh air.</li>
-                        <li>I usually read bunch of books after studying English which helps me clear my mind.</li>
-                        <li>I used to watch short videos only due to short attention span.</li>
-                        <li>I could not study for a long period of time due to lack of focus and short attention span.
+<li>I usually read bunch of books after studying English which helps me clear my mind.</li>
+<li>I used to watch short videos only due to short attention span.</li>
+<li>I could not study for a long period of time due to lack of focus and short attention span.
                         </li>
-                        <li>Meditation has been a real game changer in my life.</li>
-                        <li>I think that book was a real game changer in my life.</li>
-                        <li>Listening a calm music gives me a peace of mind.</li>
-                        <li>Walking on the street gives me a peace of mind.</li>
-                        <li>Go for a walk with your close friend and have a talk which helps you de-stress.</li>
-                        <li>I always care about myself and i usually do meditation to de-stress.</li>
-                        <li>It is a kind of reset button because after doing i feel refreshed.</li>
-                        <li>It is kind of a reset button because it helps me de-stress.</li>
-
-                    </div>
-
-                    <div class="timeline-audio-side">
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 1 - Concentration</span><audio
-                                controls src="audio/lesson1Concentration.ogg"></audio></div>
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 2 - Mock</span><audio controls
-                                src="audio/lesson1Old.ogg"></audio></div>
-
-                    </div>
-                </div>
-
-                <div class="timeline-row">
-                    <div class="timeline-badge-side">
-                        <div class="circle-badge">TASK 02</div>
-                    </div>
-                    <div class="timeline-text-side">
-                        <h3 class="homework-headline">Homework #2</h3>
-                        <li>After school, i usually head straight to mosque to pray.</li>
-                        <li>When tourists visit Samarkand, they usually head straight to Registan square.</li>
-                        <li>Tourists like visiting historical landmarks in Bukhara and Khiva.</li>
-                        <li>The Eiffel tower is one of the most famous landmarks in France.</li>
-                        <li>I walked around the market to get a feel for every day life In Tashkent.</li>
-                        <li>I usually read historical books to get a feel for life in the past.</li>
-                        <li>I have a positive outlook on life.</li>
-                        <li>Your outlook on travelling can affect whether you enjoy it or not.</li>
-                        <li>Many people find travelling pleasurable.</li>
-                        <li>Reading books is a pleasurable activity for me.</li>
-                        <li>I see reading as a great way to improve myself and get better.</li>
-                        <li>I see traveling as a great way to explore different culture and life.</li>
-                        <li>I see working in a big project as a hassle.</li>
-                        <li>I see studying in the library as hassle because it is always crowded.</li>
-                        <li>Too much homework can be extra burden for students.</li>
-                        <li>Expensive tickets can be an extra burden for travelers.</li>
-                        <li>Some people get tired quickly, so they do not enjoy travelling as much.</li>
-                        <li>I used to love football, but now i don’t enjoy it as much.</li>
-                        <li>Tourism is instrumental in developing the economy.</li>
-                        <li>Good teachers are instrumental in students’ success.</li>
-                        <li>Tourism helps boosting the national economy by bringing money into the country.</li>
-                        <li>Exporting goods is important for boosting the national economy.</li>
-                        <li>Tourists flock to Samarkand to see Registan Square.</li>
-                        <li>People flock to shopping malls during holiday sales.</li>
-                        <li>Tourism creates many jobs in hospitality.</li>
-                        <li>Uzbekistan is famous for its warm hospitality.</li>
-                        <li>In terms of transportation, travelling is much easier today.</li>
-                        <li>In terms of transportation, Tashkent has improved a lot in recent years.</li>
-                        <li>Online booking has been a real game changer for tourists.</li>
-                        <li>Smartphones are a game changer in modern life.</li>
-                        <li>People can book a hotel with just a few clicks.</li>
-                        <li>I bought my train ticket online with just a few clicks.</li>
-                        <li>It’s highly unlikely that space travel will become cheap soon.</li>
-                        <li>Its’ highly unlikely that i will travel abroad this month.</li>
-                        <li>Online shopping has become mainstream.</li>
-                        <li>Space travel is not mainstream yet because it is very expensive.</li>
-                        <li>For many people, space travel is still out of reach.</li>
-                        <li>Buying a house in the city is out of reach for some families.</li>
-                        <li>In the long run, technology may make travel cheaper.</li>
-                        <li>Studying hard will help you in the long run.</li>
-                        <li>Mass tourism can cause overcrowding in famous cities.</li>
-                        <li>During holidays, some beaches suffer from overcrowding.</li>
-                        <li>Too many tourists can create high noise pollution in local areas.</li>
-                        <li>Traffic and loud music can cause high noise pollution in big cities.</li>
-                        <li>Eco-conscious tourists avoid littering and use reusable bags.</li>
-                        <li>We should be more eco-conscious when we travel.</li>
-                    </div>
-                    <div class="timeline-audio-side">
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 1</span><audio controls
-                                src="audio/travelling.ogg"></audio></div>
-                    </div>
-                </div>
-                <div class="timeline-row">
-                    <div class="timeline-badge-side">
-                        <div class="circle-badge">TASK 03</div>
-                    </div>
-                    <div class="timeline-text-side">
-                        <h3 class="homework-headline">Homework #3</h3>
-                        <li>It is located in the heart of Tashkent.</li>
-                        <li>My apartment is located right in the heart of Tashkent.</li>
-                        <li>The moment i saw her, i loved her and did not want to speak any word.</li>
-                        <li>The moment you walk in, you kind of ‘wow’ because everything is greenery.</li>
-                        <li>My neighbor’s house is a mix of minimalistic and high-tech style.</li>
-                        <li>New building is a mix of minimalistic and high-tech style.</li>
-                        <li>The thing is, i would not live in Tashkent because of air pollution.</li>
-                        <li>The thing is, nobody care who you are there.</li>
-                        <li>Metro station are always packed because there are a lot of people.</li>
-                        <li>Streets were packed because wedding ceremony was taking there.</li>
-                        <li>Whenever i feel tired, i usually go for walk and enjoy my own company.</li>
-                        <li>I said ‘let’s go for walk and do something interesting’.</li>
-                        <li>While the apartment is amazing and looks like something out of a magazine.</li>
-                        <li>While learning English can be useful, we need to respect our native language as well.</li>
-                        <li>Nest one is a modern skyscraper right in the heart of Tashkent.</li>
-                        <li>There are so many skyscrapers in Dubai.</li>
-                        <li>I spotted it from a distance because it is very tall building.</li>
-                        <li>If you are in Samarkand, you can easily spot Registon from a distance.</li>
-                        <li>New building which is near our house is a residential complex.</li>
-                        <li>It is a residential complex and anyone can buy apartment and live there.</li>
-                        <li>It is more of a luxury place and wealthy people live there.</li>
-                        <li>It is more of a private apartment building.</li>
-                        <li>The new office building has a sleek design.</li>
-                        <li>The new apartment building has a sleek design.</li>
-                        <li>The hotel looks very elegant with its white walls and large windows.</li>
-                        <li>Our new house looks very elegant with its yellow walls and large windows.</li>
-                        <li>The glass walls give the building a modern look.</li>
-                        <li>It has a modern look which you can’t find anywhere.</li>
-                        <li>What i personally like about it is not only its location and beauty, but also the
+<li>Meditation has been a real game changer in my life.</li>
+<li>I think that book was a real game changer in my life.</li>
+<li>Listening a calm music gives me a peace of mind.</li>
+<li>Walking on the street gives me a peace of mind.</li>
+<li>Go for a walk with your close friend and have a talk which helps you de-stress.</li>
+<li>I always care about myself and i usually do meditation to de-stress.</li>
+<li>It is a kind of reset button because after doing i feel refreshed.</li>
+<li>It is kind of a reset button because it helps me de-stress.</li>
+</div></div>
+<div class="timeline-audio-side">
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 1 - Concentration</span><audio controls="" src="audio/lesson1Concentration.ogg"></audio></div>
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 2 - Mock</span><audio controls="" src="audio/lesson1Old.ogg"></audio></div>
+</div>
+</div>
+<div class="timeline-row">
+<div class="timeline-badge-side">
+<div class="circle-badge">TASK 02</div>
+</div>
+<div class="timeline-text-side is-collapsed">
+<button aria-controls="homework-content-2" aria-expanded="false" class="homework-toggle" type="button"><span class="homework-toggle-title"><span>Homework #2</span><small>Matnni ko‘rish / yopish</small></span><span aria-hidden="true" class="homework-toggle-icon">+</span></button><div class="homework-collapse-content" hidden="" id="homework-content-2">
+<li>After school, i usually head straight to mosque to pray.</li>
+<li>When tourists visit Samarkand, they usually head straight to Registan square.</li>
+<li>Tourists like visiting historical landmarks in Bukhara and Khiva.</li>
+<li>The Eiffel tower is one of the most famous landmarks in France.</li>
+<li>I walked around the market to get a feel for every day life In Tashkent.</li>
+<li>I usually read historical books to get a feel for life in the past.</li>
+<li>I have a positive outlook on life.</li>
+<li>Your outlook on travelling can affect whether you enjoy it or not.</li>
+<li>Many people find travelling pleasurable.</li>
+<li>Reading books is a pleasurable activity for me.</li>
+<li>I see reading as a great way to improve myself and get better.</li>
+<li>I see traveling as a great way to explore different culture and life.</li>
+<li>I see working in a big project as a hassle.</li>
+<li>I see studying in the library as hassle because it is always crowded.</li>
+<li>Too much homework can be extra burden for students.</li>
+<li>Expensive tickets can be an extra burden for travelers.</li>
+<li>Some people get tired quickly, so they do not enjoy travelling as much.</li>
+<li>I used to love football, but now i don’t enjoy it as much.</li>
+<li>Tourism is instrumental in developing the economy.</li>
+<li>Good teachers are instrumental in students’ success.</li>
+<li>Tourism helps boosting the national economy by bringing money into the country.</li>
+<li>Exporting goods is important for boosting the national economy.</li>
+<li>Tourists flock to Samarkand to see Registan Square.</li>
+<li>People flock to shopping malls during holiday sales.</li>
+<li>Tourism creates many jobs in hospitality.</li>
+<li>Uzbekistan is famous for its warm hospitality.</li>
+<li>In terms of transportation, travelling is much easier today.</li>
+<li>In terms of transportation, Tashkent has improved a lot in recent years.</li>
+<li>Online booking has been a real game changer for tourists.</li>
+<li>Smartphones are a game changer in modern life.</li>
+<li>People can book a hotel with just a few clicks.</li>
+<li>I bought my train ticket online with just a few clicks.</li>
+<li>It’s highly unlikely that space travel will become cheap soon.</li>
+<li>Its’ highly unlikely that i will travel abroad this month.</li>
+<li>Online shopping has become mainstream.</li>
+<li>Space travel is not mainstream yet because it is very expensive.</li>
+<li>For many people, space travel is still out of reach.</li>
+<li>Buying a house in the city is out of reach for some families.</li>
+<li>In the long run, technology may make travel cheaper.</li>
+<li>Studying hard will help you in the long run.</li>
+<li>Mass tourism can cause overcrowding in famous cities.</li>
+<li>During holidays, some beaches suffer from overcrowding.</li>
+<li>Too many tourists can create high noise pollution in local areas.</li>
+<li>Traffic and loud music can cause high noise pollution in big cities.</li>
+<li>Eco-conscious tourists avoid littering and use reusable bags.</li>
+<li>We should be more eco-conscious when we travel.</li>
+</div></div>
+<div class="timeline-audio-side">
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 1</span><audio controls="" src="audio/travelling.ogg"></audio></div>
+</div>
+</div>
+<div class="timeline-row">
+<div class="timeline-badge-side">
+<div class="circle-badge">TASK 03</div>
+</div>
+<div class="timeline-text-side is-collapsed">
+<button aria-controls="homework-content-3" aria-expanded="false" class="homework-toggle" type="button"><span class="homework-toggle-title"><span>Homework #3</span><small>Matnni ko‘rish / yopish</small></span><span aria-hidden="true" class="homework-toggle-icon">+</span></button><div class="homework-collapse-content" hidden="" id="homework-content-3">
+<li>It is located in the heart of Tashkent.</li>
+<li>My apartment is located right in the heart of Tashkent.</li>
+<li>The moment i saw her, i loved her and did not want to speak any word.</li>
+<li>The moment you walk in, you kind of ‘wow’ because everything is greenery.</li>
+<li>My neighbor’s house is a mix of minimalistic and high-tech style.</li>
+<li>New building is a mix of minimalistic and high-tech style.</li>
+<li>The thing is, i would not live in Tashkent because of air pollution.</li>
+<li>The thing is, nobody care who you are there.</li>
+<li>Metro station are always packed because there are a lot of people.</li>
+<li>Streets were packed because wedding ceremony was taking there.</li>
+<li>Whenever i feel tired, i usually go for walk and enjoy my own company.</li>
+<li>I said ‘let’s go for walk and do something interesting’.</li>
+<li>While the apartment is amazing and looks like something out of a magazine.</li>
+<li>While learning English can be useful, we need to respect our native language as well.</li>
+<li>Nest one is a modern skyscraper right in the heart of Tashkent.</li>
+<li>There are so many skyscrapers in Dubai.</li>
+<li>I spotted it from a distance because it is very tall building.</li>
+<li>If you are in Samarkand, you can easily spot Registon from a distance.</li>
+<li>New building which is near our house is a residential complex.</li>
+<li>It is a residential complex and anyone can buy apartment and live there.</li>
+<li>It is more of a luxury place and wealthy people live there.</li>
+<li>It is more of a private apartment building.</li>
+<li>The new office building has a sleek design.</li>
+<li>The new apartment building has a sleek design.</li>
+<li>The hotel looks very elegant with its white walls and large windows.</li>
+<li>Our new house looks very elegant with its yellow walls and large windows.</li>
+<li>The glass walls give the building a modern look.</li>
+<li>It has a modern look which you can’t find anywhere.</li>
+<li>What i personally like about it is not only its location and beauty, but also the
                             environment it offers.</li>
-                        <li>What i personally like about it is not only its location, but also people there.</li>
-                        <li>The view from the top floors is astonishing.</li>
-                        <li>The view from the top floors is stunning.</li>
-                    </div>
-                    <div class="timeline-audio-side">
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 1</span><audio controls
-                                src="audio/home-like.ogg"></audio></div>
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 2</span><audio controls
-                                src="audio/tall-building.ogg"></audio></div>
-                    </div>
-                </div>
-                <div class="timeline-row">
-                    <div class="timeline-badge-side">
-                        <div class="circle-badge">TASK 04</div>
-                    </div>
-                    <div class="timeline-text-side">
-                        <h3 class="homework-headline">Homework #4</h3>
-                        <li>In his own company, he enjoys calling the shots instead of following orders.</li>
-                        <li>My manager is calling the shots on this project.</li>
-                        <li>Many freelancers like working on their own terms because they can choose their schedule.
+<li>What i personally like about it is not only its location, but also people there.</li>
+<li>The view from the top floors is astonishing.</li>
+<li>The view from the top floors is stunning.</li>
+</div></div>
+<div class="timeline-audio-side">
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 1</span><audio controls="" src="audio/home-like.ogg"></audio></div>
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 2</span><audio controls="" src="audio/tall-building.ogg"></audio></div>
+</div>
+</div>
+<div class="timeline-row">
+<div class="timeline-badge-side">
+<div class="circle-badge">TASK 04</div>
+</div>
+<div class="timeline-text-side is-collapsed">
+<button aria-controls="homework-content-4" aria-expanded="false" class="homework-toggle" type="button"><span class="homework-toggle-title"><span>Homework #4</span><small>Matnni ko‘rish / yopish</small></span><span aria-hidden="true" class="homework-toggle-icon">+</span></button><div class="homework-collapse-content" hidden="" id="homework-content-4">
+<li>In his own company, he enjoys calling the shots instead of following orders.</li>
+<li>My manager is calling the shots on this project.</li>
+<li>Many freelancers like working on their own terms because they can choose their schedule.
                         </li>
-                        <li>She left her office job because she wanted to start working on her own terms.</li>
-                        <li>If our online store takes off, we will hire more workers.</li>
-                        <li>His YouTube channel took off after one video went viral.</li>
-                        <li>He doesn’t like working a nine-to-five job, so he started his own business.</li>
-                        <li>Many people prefer working a nine-to-five job because it gives them stability.</li>
-                        <li>Setting up a business is easier today because of the internet.</li>
-                        <li>She is setting up a business that sells handmade bags.</li>
-                        <li>Companies use social media to promote their products.</li>
-                        <li>He paid a blogger to promote his new restaurant.</li>
-                        <li>Working in a big company can be a stepping stone to a successful career.</li>
-                        <li>This internship is a stepping stone to getting a better job.</li>
-                        <li>Young workers can gain valuable experience by doing internships.</li>
-                        <li>She worked in a small company to gain valuable experience in marketing.</li>
-                        <li>Employees can develop professionalism in their field by learning from experienced people.
+<li>She left her office job because she wanted to start working on her own terms.</li>
+<li>If our online store takes off, we will hire more workers.</li>
+<li>His YouTube channel took off after one video went viral.</li>
+<li>He doesn’t like working a nine-to-five job, so he started his own business.</li>
+<li>Many people prefer working a nine-to-five job because it gives them stability.</li>
+<li>Setting up a business is easier today because of the internet.</li>
+<li>She is setting up a business that sells handmade bags.</li>
+<li>Companies use social media to promote their products.</li>
+<li>He paid a blogger to promote his new restaurant.</li>
+<li>Working in a big company can be a stepping stone to a successful career.</li>
+<li>This internship is a stepping stone to getting a better job.</li>
+<li>Young workers can gain valuable experience by doing internships.</li>
+<li>She worked in a small company to gain valuable experience in marketing.</li>
+<li>Employees can develop professionalism in their field by learning from experienced people.
                         </li>
-                        <li>Training programs help workers develop professionalism in their field.</li>
-                        <li>Small businesses face cut-throat competition from large companies.</li>
-                        <li>The phone market has cut-throat competition, so companies must keep improving.</li>
-                        <li>Success often boils down to hard work and patience.</li>
-                        <li>Choosing a good job boils down to salary, comfort, and future growth.</li>
-                        <li>A good company must strike a balance between quality and price.</li>
-                        <li>Students need to strike a balance between studying and relaxing.</li>
-                    </div>
-
-                    <div class="timeline-audio-side">
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 1 - PART 3 business</span><audio
-                                controls src="audio/new-business.ogg"></audio></div>
-
-                    </div>
-                </div>
-                <div class="timeline-row">
-                    <div class="timeline-badge-side">
-                        <div class="circle-badge">TASK 05</div>
-                    </div>
-                    <div class="timeline-text-side">
-                        <h3 class="homework-headline">Homework #5</h3>
-                        <li>If i go home, i put my feet up.</li>
-                        <li>I was super tired and once i reached my home, i put my feet up.</li>
-                        <li>Your decision determine your future, think carefully.</li>
-                        <li>I always make decisions based on my experience because every choice determine our future.
+<li>Training programs help workers develop professionalism in their field.</li>
+<li>Small businesses face cut-throat competition from large companies.</li>
+<li>The phone market has cut-throat competition, so companies must keep improving.</li>
+<li>Success often boils down to hard work and patience.</li>
+<li>Choosing a good job boils down to salary, comfort, and future growth.</li>
+<li>A good company must strike a balance between quality and price.</li>
+<li>Students need to strike a balance between studying and relaxing.</li>
+</div></div>
+<div class="timeline-audio-side">
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 1 - PART 3 business</span><audio controls="" src="audio/new-business.ogg"></audio></div>
+</div>
+</div>
+<div class="timeline-row">
+<div class="timeline-badge-side">
+<div class="circle-badge">TASK 05</div>
+</div>
+<div class="timeline-text-side is-collapsed">
+<button aria-controls="homework-content-5" aria-expanded="false" class="homework-toggle" type="button"><span class="homework-toggle-title"><span>Homework #5</span><small>Matnni ko‘rish / yopish</small></span><span aria-hidden="true" class="homework-toggle-icon">+</span></button><div class="homework-collapse-content" hidden="" id="homework-content-5">
+<li>If i go home, i put my feet up.</li>
+<li>I was super tired and once i reached my home, i put my feet up.</li>
+<li>Your decision determine your future, think carefully.</li>
+<li>I always make decisions based on my experience because every choice determine our future.
                         </li>
-                        <li>When choosing a lifetime partner, you must think carefullay and ask advices from senior
+<li>When choosing a lifetime partner, you must think carefullay and ask advices from senior
                             citizens.</li>
-                        <li>Don’t rush when choosing a lifetime partner.</li>
-                        <li>I learnt speaking fluently through trial and error.</li>
-                        <li>I have mastered chess through trial and error.</li>
-                        <li>I always tried different options and see what happens - that’s often the most natural and
+<li>Don’t rush when choosing a lifetime partner.</li>
+<li>I learnt speaking fluently through trial and error.</li>
+<li>I have mastered chess through trial and error.</li>
+<li>I always tried different options and see what happens - that’s often the most natural and
                             practical way of learning.</li>
-                        <li>If you want to master a language, you should listen and read a lot and that is the most
+<li>If you want to master a language, you should listen and read a lot and that is the most
                             natural
                             and practical way of learning.</li>
-                        <li>It took me a long time to make a firm decision about my career.</li>
-                        <li>Once i made a firm decision, i never look back.</li>
-                        <li>I usually get advice from my family because they are more experienced than me.</li>
-                        <li>Getting advice is much easier nowadays.</li>
-                        <li>Different people may give conflicting opinions.</li>
-                        <li>If you get advice from everyone, they may give conflicting opinions.</li>
-                    </div>
-                    <div class="timeline-audio-side">
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 1 - PART 3
-                                Decision-making</span><audio controls src="audio/decision-making.ogg"></audio></div>
-
-                    </div>
-
-                </div>
-                <div class="timeline-row">
-                    <div class="timeline-badge-side">
-                        <div class="circle-badge">TASK 06</div>
-                    </div>
-                    <div class="timeline-text-side">
-                        <h3 class="homework-headline">Homework #6</h3>
-                        <li>No matter how long it takes, I will finish reading these 100 books.</li>
-                        <li>No matter how long it takes, scientists will continue searching for a cure.</li>
-                        <li>No matter how difficult the task is, she never gives up.</li>
-                        <li>No matter how busy he becomes, he always finds time for his family.</li>
-                        <li>The movie was so interesting that I watched it twice.</li>
-                        <li>He was so tired that he fell asleep immediately.</li>
-                        <li>It was such a beautiful day that everyone went outside.</li>
-                        <li>She is such a talented singer that people travel far to hear her perform.</li>
-                        <li>He explained the lesson in such a way that everyone understood it.</li>
-                        <li>The road was designed in such a way that traffic could flow smoothly.</li>
-                        <li>Having completed the project, the team celebrated their success.</li>
-                        <li>Having eaten dinner, we went for a walk.</li>
-                        <li>As much as I love history, I also enjoy learning psychology.</li>
-                        <li>As much as he wanted to attend the event, he had to stay home.</li>
-                        <li>You can use my notes for as long as you want to.</li>
-                        <li>Feel free to stay at our house for as long as you want to.</li>
-                        <li>The book is quite long. That being said, it is worth reading.</li>
-                        <li>The job can be stressful. That being said, it offers excellent opportunities.</li>
-                        <li>He studied hard not because his parents forced him to, but because he genuinely wanted to
+<li>It took me a long time to make a firm decision about my career.</li>
+<li>Once i made a firm decision, i never look back.</li>
+<li>I usually get advice from my family because they are more experienced than me.</li>
+<li>Getting advice is much easier nowadays.</li>
+<li>Different people may give conflicting opinions.</li>
+<li>If you get advice from everyone, they may give conflicting opinions.</li>
+</div></div>
+<div class="timeline-audio-side">
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 1 - PART 3
+                                Decision-making</span><audio controls="" src="audio/decision-making.ogg"></audio></div>
+</div>
+</div>
+<div class="timeline-row">
+<div class="timeline-badge-side">
+<div class="circle-badge">TASK 06</div>
+</div>
+<div class="timeline-text-side is-collapsed">
+<button aria-controls="homework-content-6" aria-expanded="false" class="homework-toggle" type="button"><span class="homework-toggle-title"><span>Homework #6</span><small>Matnni ko‘rish / yopish</small></span><span aria-hidden="true" class="homework-toggle-icon">+</span></button><div class="homework-collapse-content" hidden="" id="homework-content-6">
+<li>No matter how long it takes, I will finish reading these 100 books.</li>
+<li>No matter how long it takes, scientists will continue searching for a cure.</li>
+<li>No matter how difficult the task is, she never gives up.</li>
+<li>No matter how busy he becomes, he always finds time for his family.</li>
+<li>The movie was so interesting that I watched it twice.</li>
+<li>He was so tired that he fell asleep immediately.</li>
+<li>It was such a beautiful day that everyone went outside.</li>
+<li>She is such a talented singer that people travel far to hear her perform.</li>
+<li>He explained the lesson in such a way that everyone understood it.</li>
+<li>The road was designed in such a way that traffic could flow smoothly.</li>
+<li>Having completed the project, the team celebrated their success.</li>
+<li>Having eaten dinner, we went for a walk.</li>
+<li>As much as I love history, I also enjoy learning psychology.</li>
+<li>As much as he wanted to attend the event, he had to stay home.</li>
+<li>You can use my notes for as long as you want to.</li>
+<li>Feel free to stay at our house for as long as you want to.</li>
+<li>The book is quite long. That being said, it is worth reading.</li>
+<li>The job can be stressful. That being said, it offers excellent opportunities.</li>
+<li>He studied hard not because his parents forced him to, but because he genuinely wanted to
                             learn.</li>
-                        <li>She smiled not because the joke was funny, but because she wanted to be polite.</li>
-                        <li>The teacher asked a difficult question, at which point the room became silent.</li>
-                        <li>The lights suddenly went out, at which point everyone started looking around.</li>
-                        <li>The city improved its public transport system, as a result of which traffic congestion
+<li>She smiled not because the joke was funny, but because she wanted to be polite.</li>
+<li>The teacher asked a difficult question, at which point the room became silent.</li>
+<li>The lights suddenly went out, at which point everyone started looking around.</li>
+<li>The city improved its public transport system, as a result of which traffic congestion
                             decreased.</li>
-                        <li>He practiced speaking English every day, as a result of which his fluency improved
+<li>He practiced speaking English every day, as a result of which his fluency improved
                             dramatically.</li>
-                        <li>It was only when I started reading regularly that my vocabulary began to improve.</li>
-                        <li>It was only when the storm ended that people realized how much damage had been caused.</li>
-                        <li>By the time we reached the station, the train had already left.</li>
-                        <li>By the time she turned eighteen, she had read hundreds of books.</li>
-                        <li>Whether you like it or not, technology will continue to change our lives.</li>
-                        <li>Whether you like it or not, learning from mistakes is part of life.</li>
-                        <li>Being a student, I spend a lot of time studying.</li>
-                        <li>Being the team leader, she had to make the final decision.</li>
-                        <li>Being curious, he asked many questions during the lecture.</li>
-                        <li>Being ambitious, she set very high goals for herself.</li>
-                    </div>
-                    <div class="timeline-audio-side">
-
-                    </div>
-                </div>
-                <div class="timeline-row">
-                    <div class="timeline-badge-side">
-                        <div class="circle-badge">TASK 07</div>
-                    </div>
-                    <div class="timeline-text-side">
-                        <h3 class="homework-headline">Homework #7</h3>
+<li>It was only when I started reading regularly that my vocabulary began to improve.</li>
+<li>It was only when the storm ended that people realized how much damage had been caused.</li>
+<li>By the time we reached the station, the train had already left.</li>
+<li>By the time she turned eighteen, she had read hundreds of books.</li>
+<li>Whether you like it or not, technology will continue to change our lives.</li>
+<li>Whether you like it or not, learning from mistakes is part of life.</li>
+<li>Being a student, I spend a lot of time studying.</li>
+<li>Being the team leader, she had to make the final decision.</li>
+<li>Being curious, he asked many questions during the lecture.</li>
+<li>Being ambitious, she set very high goals for herself.</li>
+</div></div>
+<div class="timeline-audio-side">
+</div>
+</div>
+<div class="timeline-row">
+<div class="timeline-badge-side">
+<div class="circle-badge">TASK 07</div>
+</div>
+<div class="timeline-text-side is-collapsed">
+<button aria-controls="homework-content-7" aria-expanded="false" class="homework-toggle" type="button"><span class="homework-toggle-title"><span>Homework #7</span><small>Matnni ko‘rish / yopish</small></span><span aria-hidden="true" class="homework-toggle-icon">+</span></button><div class="homework-collapse-content" hidden="" id="homework-content-7">
                         There is no writing
-                    </div>
-                    <div class="timeline-audio-side">
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 2 - Describe a place in the
-                                countryside you visited</span><audio controls src="audio/place1.ogg"></audio></div>
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 3 - Describe a quiet place you
-                                visited and enjoyed a lot</span><audio controls src="audio/place2.ogg"></audio></div>
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 4 - Describe a place you visited
-                                that you would recommend to others.</span><audio controls
-                                src="audio/place3.ogg"></audio></div>
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 4 - Describe a time when you
-                                went to a new place for the first time</span><audio controls
-                                src="audio/place4.ogg"></audio></div>
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 4 - Describe a city you visited
-                                and want to visit again.</span><audio controls src="audio/place5.ogg"></audio></div>
-                    </div>
-
-                </div>
-                <div class="timeline-row">
-                    <div class="timeline-badge-side">
-                        <div class="circle-badge">TASK 08</div>
-                    </div>
-                    <div class="timeline-text-side">
-                        <h3 class="homework-headline">Homework #8</h3>
+                    </div></div>
+<div class="timeline-audio-side">
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 2 - Describe a place in the
+                                countryside you visited</span><audio controls="" src="audio/place1.ogg"></audio></div>
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 3 - Describe a quiet place you
+                                visited and enjoyed a lot</span><audio controls="" src="audio/place2.ogg"></audio></div>
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 4 - Describe a place you visited
+                                that you would recommend to others.</span><audio controls="" src="audio/place3.ogg"></audio></div>
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 4 - Describe a time when you
+                                went to a new place for the first time</span><audio controls="" src="audio/place4.ogg"></audio></div>
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 4 - Describe a city you visited
+                                and want to visit again.</span><audio controls="" src="audio/place5.ogg"></audio></div>
+</div>
+</div>
+<div class="timeline-row">
+<div class="timeline-badge-side">
+<div class="circle-badge">TASK 08</div>
+</div>
+<div class="timeline-text-side is-collapsed">
+<button aria-controls="homework-content-8" aria-expanded="false" class="homework-toggle" type="button"><span class="homework-toggle-title"><span>Homework #8</span><small>Matnni ko‘rish / yopish</small></span><span aria-hidden="true" class="homework-toggle-icon">+</span></button><div class="homework-collapse-content" hidden="" id="homework-content-8">
                         There is no writing
-                    </div>
-                    <div class="timeline-audio-side">
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 1 - Describe a successful
-                                businessperson you know</span><audio controls src="audio/place.ogg"></audio></div>
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 2 - Describe a well-known person
-                                in your country </span><audio controls src="audio/well-known.ogg"></audio></div>
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 3 - Describe a popular person
-                                who you’d like to meet</span><audio controls src="audio/popular-person.ogg"></audio>
-                        </div>
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 4 - Describe a person who
-                                inspires you</span><audio controls src="audio/person-inspires.ogg"></audio></div>
-                    </div>
-
-                </div>
-                <div class="timeline-row">
-                    <div class="timeline-badge-side">
-                        <div class="circle-badge">TASK 09</div>
-                    </div>
-                    <div class="timeline-text-side">
-                        <h3 class="homework-headline">Homework #9</h3>
+                    </div></div>
+<div class="timeline-audio-side">
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 1 - Describe a successful
+                                businessperson you know</span><audio controls="" src="audio/place.ogg"></audio></div>
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 2 - Describe a well-known person
+                                in your country </span><audio controls="" src="audio/well-known.ogg"></audio></div>
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 3 - Describe a popular person
+                                who you’d like to meet</span><audio controls="" src="audio/popular-person.ogg"></audio>
+</div>
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 4 - Describe a person who
+                                inspires you</span><audio controls="" src="audio/person-inspires.ogg"></audio></div>
+</div>
+</div>
+<div class="timeline-row">
+<div class="timeline-badge-side">
+<div class="circle-badge">TASK 09</div>
+</div>
+<div class="timeline-text-side is-collapsed">
+<button aria-controls="homework-content-9" aria-expanded="false" class="homework-toggle" type="button"><span class="homework-toggle-title"><span>Homework #9</span><small>Matnni ko‘rish / yopish</small></span><span aria-hidden="true" class="homework-toggle-icon">+</span></button><div class="homework-collapse-content" hidden="" id="homework-content-9">
                         There is no writing
-                    </div>
-                    <div class="timeline-audio-side">
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 1 - Describe a time when you
-                                felt bored</span><audio controls src="audio/felt-bored.ogg"></audio></div>
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 2 - Describe a TV program/ show
-                                or series you enjoy watching </span><audio controls src="audio/tv-program.ogg"></audio>
-                        </div>
-                    </div>
+                    </div></div>
+<div class="timeline-audio-side">
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 1 - Describe a time when you
+                                felt bored</span><audio controls="" src="audio/felt-bored.ogg"></audio></div>
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 2 - Describe a TV program/ show
+                                or series you enjoy watching </span><audio controls="" src="audio/tv-program.ogg"></audio>
+</div>
+</div>
+</div>
+<div class="timeline-row">
+<div class="timeline-badge-side">
+<div class="circle-badge">TASK 10</div>
+</div>
+<div class="timeline-text-side is-collapsed">
+<button aria-controls="homework-content-10" aria-expanded="false" class="homework-toggle" type="button"><span class="homework-toggle-title"><span>Homework #10</span><small>Matnni ko‘rish / yopish</small></span><span aria-hidden="true" class="homework-toggle-icon">+</span></button><div class="homework-collapse-content" hidden="" id="homework-content-10">
+<ul>
+<li>For me, learning English comes down to daily practice.</li>
+<li>It really comes down to how much time you spend on it.</li>
+<li>I don’t like rote memorization because I forget things quickly.</li>
+<li>In school, we did a lot of rote memorization, especially for biology terms.</li>
+<li>I have to learn many new words, which is a bit difficult for me.</li>
+<li>He speaks very fast, which makes it hard to understand him.</li>
+<li>The lesson was hard, and on top of that, we had a test.</li>
+<li>I was tired, and on top of that, I had to finish my homework.</li>
+<li>I have an aversion to very crowded places.</li>
+<li>Some children have an aversion to math because they think it is too hard.</li>
+<li>We studied human anatomy in biology class.</li>
+<li>I find anatomy interesting, but some words are difficult to remember.</li>
+<li>Some people feel nervous before medical procedures.</li>
+<li>Children often get scared when they hear about medical procedures.</li>
+<li>The difficult grammar put me off learning English for a while.</li>
+<li>The smell of the food put me off, so I didn’t eat it.</li>
+<li>I think gamification makes learning English more fun.</li>
+<li>Our teacher uses gamification, like points and small quizzes, to keep us motivated.</li>
+<li>If you want to improve your speaking, daily practice is the way to go.</li>
+<li>For young kids, learning through games is definitely the way to go.</li>
+<li>I understand biology better when the teacher uses visuals.</li>
+<li>Visuals are really helpful because they make difficult topics easier to understand.</li>
+<li>Money is not my main driver; I just want to learn new things.</li>
+<li>For many doctors, the biggest driver is helping sick people.</li>
+<li>Teachers can make a tangible difference in students’ lives.</li>
+<li>Doctors make a tangible difference in people’s lives by treating serious illnesses.</li>
+<li>Being a doctor is a prestigious job in many countries.</li>
+<li>Many parents want their children to choose a prestigious career.</li>
+<li>Software engineering can be a very lucrative career.</li>
+<li>Some people choose medicine because it is both meaningful and lucrative.</li>
+<li>Doctors usually get a lot of respect from people.</li>
+<li>I think every profession deserves respect.</li>
+<li>Experienced doctors can earn a substantial income.</li>
+<li>Many people want a job that gives them a substantial income and job security.</li>
+</ul>
+</div></div>
+<div class="timeline-audio-side">
+<div class="tech-audio-box"><span class="audio-title-tag">Audio 1 - Biology</span><audio controls="" src="audio/biology.ogg"></audio></div>
+</div>
+</div>
+</div>
+</section>
+<div class="minimal-divider"></div>
+<section id="parts-section">
+<h2 class="main-title">2-Qism: Part 1, 2, 3 Audiolar</h2>
+<div class="clean-section-box">
+<div class="clean-part-title">PART 1 (Jami 13 ta)</div>
+<div class="row g-3">
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/part11.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 02</span>
+<audio controls="" src="audio/part12.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 03</span>
+<audio controls="" src="audio/part13.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 04</span>
+<audio controls="" src="audio/part14.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 05</span>
+<audio controls="" src="audio/part15.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 06</span>
+<audio controls="" src="audio/part16.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 07</span>
+<audio controls="" src="audio/part17.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 08</span>
+<audio controls="" src="audio/part18.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 09</span>
+<audio controls="" src="audio/part19.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 10</span>
+<audio controls="" src="audio/part110.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 11</span>
+<audio controls="" src="audio/part111.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 12</span>
+<audio controls="" src="audio/part112.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 13</span>
+<audio controls="" src="audio/part113.ogg"></audio>
+</div>
+</div>
+</div>
+</div>
+<div class="clean-section-box">
+<div class="clean-part-title">PART 2 (Jami 13 ta)</div>
+<div class="row g-3">
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/felt-bored.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/home-like.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/person-inspires.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/place.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/place1.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/place2.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/place3.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/place4.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/place5.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/popular-person.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/tall-building.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/well-known.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/tv-program.ogg"></audio>
+</div>
+</div>
+</div>
+</div>
+<div class="clean-section-box">
+<div class="clean-part-title">PART 3 (Jami 13 ta)</div>
+<div class="row g-3">
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/biology.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/decision-making.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/new-business.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/travelling.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/part3_2.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/part3_3.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/part3_4.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/part3_5.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/part3_6.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/part3_7.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/part3_8.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/part3_9.ogg"></audio>
+</div>
+</div>
+<div class="col-md-6 col-lg-4">
+<div class="list-audio-item">
+<span class="list-track-name">Track 01</span>
+<audio controls="" src="audio/part3_4.ogg"></audio>
+</div>
+</div>
+</div>
+</div>
+</section>
+<div class="minimal-divider"></div>
+</div>
 
-                </div>
-                <div class="timeline-row">
-                    <div class="timeline-badge-side">
-                        <div class="circle-badge">TASK 10</div>
-                    </div>
-                    <div class="timeline-text-side">
-                        <h3 class="homework-headline">Homework #10</h3>
+<script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggles = document.querySelectorAll('.homework-toggle');
 
-                        <ul>
-                            <li>For me, learning English comes down to daily practice.</li>
-                            <li>It really comes down to how much time you spend on it.</li>
-                            <li>I don’t like rote memorization because I forget things quickly.</li>
-                            <li>In school, we did a lot of rote memorization, especially for biology terms.</li>
-                            <li>I have to learn many new words, which is a bit difficult for me.</li>
-                            <li>He speaks very fast, which makes it hard to understand him.</li>
-                            <li>The lesson was hard, and on top of that, we had a test.</li>
-                            <li>I was tired, and on top of that, I had to finish my homework.</li>
-                            <li>I have an aversion to very crowded places.</li>
-                            <li>Some children have an aversion to math because they think it is too hard.</li>
-                            <li>We studied human anatomy in biology class.</li>
-                            <li>I find anatomy interesting, but some words are difficult to remember.</li>
-                            <li>Some people feel nervous before medical procedures.</li>
-                            <li>Children often get scared when they hear about medical procedures.</li>
-                            <li>The difficult grammar put me off learning English for a while.</li>
-                            <li>The smell of the food put me off, so I didn’t eat it.</li>
-                            <li>I think gamification makes learning English more fun.</li>
-                            <li>Our teacher uses gamification, like points and small quizzes, to keep us motivated.</li>
-                            <li>If you want to improve your speaking, daily practice is the way to go.</li>
-                            <li>For young kids, learning through games is definitely the way to go.</li>
-                            <li>I understand biology better when the teacher uses visuals.</li>
-                            <li>Visuals are really helpful because they make difficult topics easier to understand.</li>
-                            <li>Money is not my main driver; I just want to learn new things.</li>
-                            <li>For many doctors, the biggest driver is helping sick people.</li>
-                            <li>Teachers can make a tangible difference in students’ lives.</li>
-                            <li>Doctors make a tangible difference in people’s lives by treating serious illnesses.</li>
-                            <li>Being a doctor is a prestigious job in many countries.</li>
-                            <li>Many parents want their children to choose a prestigious career.</li>
-                            <li>Software engineering can be a very lucrative career.</li>
-                            <li>Some people choose medicine because it is both meaningful and lucrative.</li>
-                            <li>Doctors usually get a lot of respect from people.</li>
-                            <li>I think every profession deserves respect.</li>
-                            <li>Experienced doctors can earn a substantial income.</li>
-                            <li>Many people want a job that gives them a substantial income and job security.</li>
-                        </ul>
-                    </div>
-                    <div class="timeline-audio-side">
-                        <div class="tech-audio-box"><span class="audio-title-tag">Audio 1 - Biology</span><audio
-                                controls src="audio/biology.ogg"></audio></div>
+            toggles.forEach((toggle) => {
+                const content = document.getElementById(toggle.getAttribute('aria-controls'));
+                const card = toggle.closest('.timeline-text-side');
 
-                    </div>
+                if (!content) return;
 
-                </div>
+                content.hidden = false;
+                content.style.height = '0px';
 
+                toggle.addEventListener('click', function () {
+                    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
 
-            </div>
-        </section>
+                    if (isOpen) {
+                        content.style.height = content.scrollHeight + 'px';
+                        requestAnimationFrame(() => {
+                            content.classList.remove('is-open');
+                            content.style.height = '0px';
+                        });
+                        toggle.setAttribute('aria-expanded', 'false');
+                        card?.classList.add('is-collapsed');
+                    } else {
+                        content.classList.add('is-open');
+                        toggle.setAttribute('aria-expanded', 'true');
+                        card?.classList.remove('is-collapsed');
 
-        <div class="minimal-divider"></div>
-
-        <section id="parts-section">
-            <h2 class="main-title">2-Qism: Part 1, 2, 3 Audiolar</h2>
-            <div class="clean-section-box">
-                <div class="clean-part-title">PART 1 (Jami 13 ta)</div>
-                <div class="row g-3">
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/part11.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 02</span>
-                            <audio controls src="audio/part12.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 03</span>
-                            <audio controls src="audio/part13.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 04</span>
-                            <audio controls src="audio/part14.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 05</span>
-                            <audio controls src="audio/part15.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 06</span>
-                            <audio controls src="audio/part16.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 07</span>
-                            <audio controls src="audio/part17.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 08</span>
-                            <audio controls src="audio/part18.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 09</span>
-                            <audio controls src="audio/part19.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 10</span>
-                            <audio controls src="audio/part110.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 11</span>
-                            <audio controls src="audio/part111.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 12</span>
-                            <audio controls src="audio/part112.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 13</span>
-                            <audio controls src="audio/part113.ogg"></audio>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="clean-section-box">
-                <div class="clean-part-title">PART 2 (Jami 13 ta)</div>
-                <div class="row g-3">
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/felt-bored.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/home-like.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/person-inspires.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/place.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/place1.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/place2.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/place3.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/place4.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/place5.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/popular-person.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/tall-building.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/well-known.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/tv-program.ogg"></audio>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="clean-section-box">
-                <div class="clean-part-title">PART 3 (Jami 13 ta)</div>
-                <div class="row g-3">
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/biology.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/decision-making.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/new-business.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/travelling.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/part3_2.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/part3_3.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/part3_4.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/part3_5.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/part3_6.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/part3_7.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/part3_8.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/part3_9.ogg"></audio>
-                        </div>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="list-audio-item">
-                            <span class="list-track-name">Track 01</span>
-                            <audio controls src="audio/part3_4.ogg"></audio>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="minimal-divider"></div>
-
-
-
-    </div>
-
+                        content.style.height = content.scrollHeight + 'px';
+                        content.addEventListener('transitionend', function handler(event) {
+                            if (event.propertyName === 'height' && toggle.getAttribute('aria-expanded') === 'true') {
+                                content.style.height = 'auto';
+                            }
+                            content.removeEventListener('transitionend', handler);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
 </body>
-
 </html>
